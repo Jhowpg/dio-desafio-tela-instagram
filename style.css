@@ -1,0 +1,237 @@
+/* ==============================
+   RESET E VARIÁVEIS
+   ============================== */
+:root {
+  --bg-color: #fafafa;
+  --border-color: #dbdbdb;
+  --link-blue: #0095f6; /* Azul oficial do Instagram */
+  --facebook-blue: #385185;
+  --text-gray: #8e8e8e;
+}
+
+* {
+  /* CRÍTICO: Garante que padding não aumente o tamanho dos elementos */
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-color); /* Fundo levemente cinza do insta */
+  margin: 0;
+  color: #262626;
+}
+
+/* ==============================
+   LAYOUT PRINCIPAL
+   ============================== */
+#login-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 50px; /* Reduzi um pouco para telas menores */
+  padding-bottom: 20px;
+}
+
+/* ==============================
+   CONTAINERS (Login e Cadastro)
+   ============================== */
+.container-login,
+.container-txt-login {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  
+  /* RESPONSIVIDADE: Tenta ser 350px, mas encolhe se precisar */
+  width: 100%;
+  max-width: 350px; 
+}
+
+.container-login {
+  padding-bottom: 20px; /* Espaço no final do form */
+}
+
+.container-txt-login {
+  padding: 20px 0; /* Mais fácil usar padding que height fixa */
+  text-align: center;
+  font-size: 14px;
+}
+
+.container-txt-login a {
+  text-decoration: none;
+  color: var(--link-blue);
+  font-weight: bold;
+}
+
+.container-img {
+  display: flex;
+  justify-content: center;
+  padding: 30px 0;
+}
+
+/* ==============================
+   FORMULÁRIO
+   ============================== */
+.container-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Gap menor fica mais elegante */
+  padding: 0 40px;
+}
+
+/* INPUT COM FLOATING LABEL */
+.input-form {
+  position: relative;
+  width: 100%;
+  height: 38px; /* Altura fixa para o conjunto */
+}
+
+.input-form input {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  font-size: 12px;
+  
+  /* AJUSTE FINO: Empurra o texto digitado para baixo */
+  padding: 14px 8px 2px 8px; 
+  outline: none; /* Remove a borda azul padrão do navegador */
+}
+
+/* Efeito de foco no input (opcional, mas bom para UX) */
+.input-form input:focus {
+  border: 1px solid #a8a8a8;
+}
+
+.input-form label {
+  position: absolute;
+  left: 9px;
+  top: 10px; /* Centralizado visualmente antes de digitar */
+  color: var(--text-gray);
+  font-size: 12px;
+  pointer-events: none;
+  transition: all 0.1s ease-out;
+}
+
+/* A Mágica do Label subindo */
+.input-form input:focus + label,
+.input-form input:not(:placeholder-shown) + label {
+  top: 2px;       /* Cola no teto */
+  font-size: 9px; /* Fica bem pequeno */
+  left: 8px;
+}
+
+.form-btn-facebook img{
+  width: 20px;
+}
+
+/* ==============================
+   BOTÕES E LINKS
+   ============================== */
+   
+.form-btn {
+  height: 32px;
+  width: 100%;
+  border-radius: 4px; /* Instagram usa bordas mais quadradas */
+  background-color: var(--link-blue);
+  color: #fff;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.form-btn-facebook {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0;
+  text-decoration: none; /* Como mudamos para <a> no HTML */
+  color: var(--facebook-blue);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.form-txt {
+  text-align: center;
+  font-size: 12px;
+}
+
+.form-txt a {
+  text-decoration: none;
+  color: #00376b; /* Um azul mais escuro para links secundários */
+}
+
+/* ==============================
+   DIVISOR "OU"
+   ============================== */
+.divisor {
+  display: flex;
+  align-items: center;
+  color: var(--text-gray);
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 10px 0;
+}
+
+.divisor::before,
+.divisor::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-color);
+}
+
+.divisor::before { margin-right: 18px; }
+.divisor::after  { margin-left: 18px; }
+
+/* ==============================
+   FOOTER E DOWNLOAD
+   ============================== */
+#download-app {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.section-img {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.section-img img {
+  height: 40px;
+}
+
+footer {
+  margin-top: 150px;
+  padding-bottom: 30px;
+  font-size: 12px;
+  color: var(--text-gray);
+}
+
+footer .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+footer nav ul {
+  display: flex;
+  flex-wrap: wrap; /* Importante: quebra linha no celular */
+  justify-content: center;
+  gap: 15px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+footer nav a {
+  text-decoration: none;
+  color: var(--text-gray);
+  padding: 0px 15px;
+}
