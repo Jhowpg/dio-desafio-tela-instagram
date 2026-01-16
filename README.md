@@ -67,7 +67,7 @@ Além do layout básico, implementei algumas técnicas avançadas de CSS puro:
 
 1.  Clone o repositório:
     ```bash
-    git clone (https://github.com/Jhowpg/dio-desafio-tela-instagram.git)
+    git clone https://github.com/Jhowpg/dio-desafio-tela-instagram.git
     ```
 2.  Entre na pasta do projeto.
 3.  Abra o arquivo `index.html` no seu navegador favorito.
